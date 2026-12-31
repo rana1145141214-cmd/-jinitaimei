@@ -1,0 +1,17 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+android {
+    namespace 'app.jini.sound'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.jini.sound'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        manifestPlaceholders = [launcherIcon: file("local-res/drawable/photo.png").exists() ? "@drawable/photo" : "@drawable/ball"]
+    }
+    sourceSets.main.res.srcDir 'local-res'
+}
