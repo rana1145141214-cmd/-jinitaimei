@@ -23,3 +23,26 @@ jobs:
           name: JiNiTaiMei-debug
           path: out/JiNiTaiMei-debug.apk
           if-no-files-found: error
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v1.0.0 ')
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: JiNiTaiMei-debug
+      - name: Publish and verify public APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mv JiNiTaiMei-debug.apk JiNiTaiMei.apk
+          sha256sum JiNiTaiMei.apk | tee SHA256SUMS.txt
+          echo 'Android 10 及以上公开测试版。点击下方 JiNiTaiMei.apk 安装，首次打开请自选音乐。使用临时签名，可能无法覆盖安装其他测试版。' > notes.md
+          echo >> notes.md
+          echo "SHA-256: $(cut -d' ' -f1 SHA256SUMS.txt)" >> notes.md
+          gh release create v1.0.0 JiNiTaiMei.apk SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title '鸡你太美 1.0.0 · Android 公开测试版' --notes-file notes.md --latest
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/JiNiTaiMei.apk" -o public.apk
+          cmp JiNiTaiMei.apk public.apk

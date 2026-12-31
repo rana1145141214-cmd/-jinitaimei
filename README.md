@@ -2,6 +2,14 @@
 
 一个 Android 桌面音效按钮。选一次音乐，之后点图标就能播放，连点可叠加。支持 Android 10 及以上，使用 Java 和 Android 系统 API，无广告，无联网权限。
 
+## 下载与安装
+
+**[⬇ 直接下载 Android 安装包（APK）](https://github.com/rana1145141214-cmd/-jinitaimei/releases/latest/download/JiNiTaiMei.apk)** · [版本说明与校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/latest)
+
+支持 Android 10 及以上。用手机浏览器下载后，打开 `JiNiTaiMei.apk` 安装即可。若没有自动下载，请在版本页面展开 **Assets**，选择以 `.apk` 结尾的文件。
+
+公开测试版使用篮球图标，首次打开请自选音乐。安装包使用临时签名，若提示签名冲突，请先确认旧版设置可以清除，再卸载旧测试版重新安装。
+
 ## 怎么玩
 
 1. 首次打开，点「选择音乐并播放」，在系统文件选择器中选择音频。
