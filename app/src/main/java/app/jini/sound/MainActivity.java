@@ -66,7 +66,7 @@ public final class MainActivity extends Activity {
         TextView note = new TextView(this);
         note.setTextSize(16);
         note.setLineSpacing(0, 1.3f);
-        note.setText("选择一段音乐，立即试听。以后点桌面图标播放前 18 秒，再点可叠加。长按图标，选择「换歌与停止」回到这里。");
+        note.setText("默认播放内置原曲，也可以选择自己的音乐。点图标播放前 18 秒，再点可叠加。长按图标，选择「换歌与停止」回到这里。");
         note.setPadding(0, 0, 0, pad);
         panel.addView(note);
         button("选择音乐并播放", () -> {
