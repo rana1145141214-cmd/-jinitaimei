@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 sdk="${ANDROID_HOME:?Set ANDROID_HOME to your Android SDK directory}"
 export PATH="$sdk/build-tools/35.0.0:$PATH"
 platform="$sdk/platforms/android-35/android.jar"
+bash template.sh
 src=app/src/main
 mkdir -p out
 tmp=$(mktemp -d)
@@ -14,11 +15,11 @@ sed 's/<manifest /<manifest package="app.jini.sound" /;s/${launcherIcon}/@drawab
   "$src/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
 aapt2 compile --dir "$src/res" -o "$tmp/res.zip"
 aapt2 link -I "$platform" -o "$tmp/base.apk" --min-sdk-version 29 --target-sdk-version 35 \
-  -0 m4a --version-code 2 --version-name 1.1.0 --manifest "$tmp/AndroidManifest.xml" --java "$tmp/gen" "$tmp/res.zip"
+  -0 m4a --version-code 5 --version-name 1.4.0  -A "$src/assets" --manifest "$tmp/AndroidManifest.xml" --java "$tmp/gen" "$tmp/res.zip"
 find "$src/java" "$tmp/gen" -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 --release 8 \
-  -classpath "$platform" -d "$tmp/classes"
+  -classpath "$platform:app/libs/apksig.jar" -d "$tmp/classes"
 jar cf "$tmp/code.jar" -C "$tmp/classes" .
-d8 --min-api 29 --lib "$platform" --output "$tmp" "$tmp/code.jar"
+d8 --min-api 29 --lib "$platform" --output "$tmp" "$tmp/code.jar" app/libs/apksig.jar
 (cd "$tmp" && zip -q base.apk classes.dex)
 zipalign -f 4 "$tmp/base.apk" "$tmp/aligned.apk"
 # Only for local debugging. Never use this key for distribution.
@@ -28,3 +29,4 @@ if [[ ! -f out/debug.jks ]]; then
 fi
 apksigner sign --ks out/debug.jks --ks-pass pass:android --out out/JiNiTaiMei-debug.apk "$tmp/aligned.apk"
 apksigner verify --verbose out/JiNiTaiMei-debug.apk
+

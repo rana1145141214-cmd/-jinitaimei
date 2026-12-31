@@ -19,3 +19,6 @@ app/local-res/
 *.webp
 .env
 .DS_Store
+
+app/libs/apksig.jar
+app/src/main/assets/player.bin

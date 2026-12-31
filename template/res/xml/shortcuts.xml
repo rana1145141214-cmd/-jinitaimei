@@ -1,0 +1,6 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="settings" android:shortcutShortLabel="@string/settings" android:icon="@drawable/photo">
+        <intent android:action="app.jini.sound.SETTINGS" android:targetPackage="app.jini.p0000000000000000"
+            android:targetClass="app.jini.sound.MainActivity"/>
+    </shortcut>
+</shortcuts>
