@@ -6,21 +6,21 @@
 
 | 文件 | 下载后怎么用 |
 | --- | --- |
-| **[安卓安装包 ZIP · v1.4.0](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.0/JiNiTaiMei-1.4.0.zip)** | 推荐手机用户下载。解压后点 `JiNiTaiMei.apk` 安装。 |
-| [直接下载 APK · 最新版](https://github.com/rana1145141214-cmd/-jinitaimei/releases/latest/download/JiNiTaiMei.apk) | Android 10 及以上，下载完成后直接打开。 |
+| **[安卓安装包 ZIP · v1.4.1](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.1/JiNiTaiMei-1.4.1.zip)** | 推荐手机用户下载。解压后点 `JiNiTaiMei.apk` 安装。 |
+| [备用下载 APK · v1.4.1](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.1/JiNiTaiMei.apk) | Android 10 及以上，下载完成后直接打开。 |
 | **[宣传视频 MP4 · 1080p · 39 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.0/Jini-1.4-1080p.mp4)** | 约 18.5 MB，演示两种自定义方式，可单独下载。 |
 
-如果 APK 下载进度已满却一直显示“正在下载”，先去文件管理器的“下载”目录查看。若没有完整的 APK，可复制本页链接到系统浏览器，选择上方 ZIP 下载。v1.4.0 的 ZIP 里是同一份已签名的 APK。[版本记录与校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.4.0)
+如果 APK 下载进度已满却一直显示“正在下载”，先去文件管理器的“下载”目录查看。若没有完整的 APK，可复制本页链接到系统浏览器，选择上方 ZIP 下载。v1.4.1 的 ZIP 里是同一份已签名的 APK。[版本记录与校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.4.1)
 
 ## 使用方法
 
-**一个安装包，两种自定义方式。** 安装后点篮球图标直接播放。想换图标和名称，长按原图标 →「换歌与停止」，填写名称并从相册选图。图片会自动居中裁成正方形。
+**一个安装包，两种自定义方式。** 安装后点运球照片图标直接播放。想换图标和名称，长按原图标 →「换歌与停止」，填写名称并从相册选图。图片会自动居中裁成正方形。
 
 ## 为什么保留两种方式？
 
 | 你想要的效果 | 选哪个 | 要注意什么 |
 | --- | --- | --- |
-| 快速换图标和名字，随时能改 | **添加到桌面 · 快捷方式（推荐）** | 不用再装应用。部分桌面会在右下角加篮球角标，原应用仍保留。 |
+| 快速换图标和名字，随时能改 | **添加到桌面 · 快捷方式（推荐）** | 不用再装应用。部分桌面会在右下角加应用角标，原应用仍保留。 |
 | 不要快捷方式角标，或想同时保留多个不同音效 | **生成独立 APK** | 每次生成都要手动安装。每个都是新应用，旧版要自行卸载。 |
 
 桌面启动器决定是否给快捷方式加来源角标，应用无法统一关闭。独立应用有自己的名称和图标，省去了快捷方式角标，但多了保存、安装和管理多个应用的步骤。所以两种方式都保留，平时直接用第一种就好。
@@ -51,4 +51,4 @@ bash build-sdk.sh
 
 输出为 out/JiNiTaiMei-debug.apk。脚本先运行 template.sh，从 Google Maven 下载并校验 apksig 4.2.2，编译 template 里的播放器。若用 Gradle，请先运行 bash template.sh，再运行 bash gradlew assembleDebug。应用运行时无需下载构建工具。请勿提交签名密钥。
 
-MIT 许可适用于项目自有代码和原创图标。内置音乐不在 MIT 许可范围内，权利归原权利人所有。Android apksig 和 Gradle Wrapper 沿用 Apache 2.0 许可。
+MIT 许可适用于项目自有代码和原创图标。默认照片和内置音乐不在 MIT 许可范围内，权利归原权利人所有。Android apksig 和 Gradle Wrapper 沿用 Apache 2.0 许可。
