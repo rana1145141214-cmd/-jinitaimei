@@ -1,0 +1,88 @@
+name: Sync Mystery Player videos
+on:
+  push:
+    branches: [promo-mystery-player-b3]
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: v1.5.0-beta3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the two separate video downloads and both covers
+        run: |
+          set -euo pipefail
+          mkdir export
+          for kind in Library Tap; do
+            file=MysteryPlayer-$kind
+            cat "video/$kind/parts/"?? > "export/$file.zip"
+            test "$(unzip -Z1 "export/$file.zip")" = "$(printf '%s\n' "$file-1080p.mp4" "$file-cover.png")"
+            unzip -q "export/$file.zip" -d export
+          done
+          cd export
+          sha256sum -c - <<'CHECKS'
+          616fbb4d11fdc3e9d7870c847a42efa7aa6962f57bd46e8e50eb917b7b311adf  MysteryPlayer-Library-1080p.mp4
+          8a4257983305be67b16b398ed848b1be05f2cac0b730c2a2922b42a3cd119ee3  MysteryPlayer-Tap-1080p.mp4
+          edc0d701b52677f6b9d1210955f76282e9fe73b94e10a53a4b6987b52b3bc27b  MysteryPlayer-Library.zip
+          7e69832e2e7b0cbd8d552022f51d7a283d26b2b6709b051c559aebcde76d8ca1  MysteryPlayer-Tap.zip
+          a2de7baeb19634cb2323a0921844e3db1cf8f9b213ab4d595207b623e1e5aa21  MysteryPlayer-Library-cover.png
+          d9cf2f0c89dd8623d95de198eaf921c196de5711f8a8a7aec0b42222facdb5f2  MysteryPlayer-Tap-cover.png
+          CHECKS
+      - name: Add only the new video assets to the existing Beta 3 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,assets,targetCommitish,body > current.json
+          jq -e '.targetCommitish == "7cb6780a27a43c7b5d483185f62bde2af22c8feb" and .tagName == "v1.5.0-beta3" and (.assets | any(.name == "MysteryPlayer-1.5.0-beta3.zip" and .size == 571301))' current.json > /dev/null
+          cd export
+          for file in *.mp4 *.zip; do
+            if ! jq -e --arg file "$file" '.assets | any(.name == $file)' ../current.json >/dev/null; then
+              gh release upload "$TAG" "$file" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+      - name: Verify all four public downloads
+        run: |
+          set -euo pipefail
+          cd export
+          for file in *.mp4 *.zip; do
+            curl -fsSL --retry 5 --retry-all-errors --max-time 60 "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$file" -o retrieved
+            cmp "$file" retrieved
+          done
+      - name: Update only the demo links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq '.body' > before.md
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          current=Path('before.md').read_text()
+          assert current.strip()==json.loads(Path("current.json").read_text())["body"].strip()
+          if 'MysteryPlayer-Library-1080p.mp4' not in current:
+              a=current.index('[图书馆篇 · 1080p MP4]')
+              b=current.index('解压后 APK 的 SHA-256',a)
+              assert 'Jini-Library-1080p.mp4' in current[a:b] and 'Jini-1.5.0-beta2-1080p.mp4' in current[a:b]
+              repl='''### 神秘播放器宣传视频
+
+          [图书馆篇 MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Library-1080p.mp4) · [图书馆篇 ZIP（含封面）](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Library.zip)
+
+          [连点演示 MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Tap-1080p.mp4) · [连点演示 ZIP（含封面）](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Tap.zip)
+
+          两支均为 15 秒、1080 × 1920 竖屏。每个视频 ZIP 只含对应视频和一张 PNG 封面，安装包请点页首的链接。
+
+          '''
+              current=current[:a]+repl+current[b:].replace('ZIP 校验值见','安装包 ZIP 校验值见')
+          Path('after.md').write_text(current)
+          PY
+          if ! cmp -s before.md after.md; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file after.md
+          fi
