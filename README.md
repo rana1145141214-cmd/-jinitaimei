@@ -1,17 +1,19 @@
-# 鸡你太美 🏀
+# 神秘播放器 🏀
 
 一个 Android 桌面音效按钮。内置 18 秒原曲片段，点图标就能播放，连点可叠加。支持 Android 10 及以上，使用 Java 和 Android 系统 API，无广告，无联网权限。
 
-## 下载 v1.5.0 Beta 2
+## 下载 v1.5.0 Beta 3
 
 | 文件 | 使用方法 |
 | --- | --- |
-| **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2.zip)** | 下载后先解压，再点 `Jini-1.5.0-beta2.apk` 安装。压缩包里只有这一个文件。 |
+| **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-1.5.0-beta3.zip)** | 下载后先解压，再点 `MysteryPlayer-1.5.0-beta3.apk` 安装。压缩包里只有这一个文件。 |
 | **[宣传视频 · 图书馆篇 · 1080p 竖屏 · 15 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-Library-1080p.mp4)** | 图书馆里连点八下，会发生什么？演示音乐裁切、改名和换图标。 |
 
-[原版连点演示 MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2-1080p.mp4) · [查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta2)
+[原版连点演示 MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2-1080p.mp4) · [查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta3)
 
-本次把默认图标换回篮球，播放、裁切和自定义功能保持不变。使用 GitHub 版 Beta 1 的用户可以直接覆盖安装，已选的自定义图片会保留。若旧快捷方式仍显示原图标，可以在设置页再次点「添加到桌面 · 快捷方式」。已单独生成并安装的应用不会随主应用更新。
+从 Beta 3 开始，手机桌面、设置页和播放通知都显示「神秘播放器」。篮球图标和内置的 18 秒音乐保持不变。上面的两段视频录于 Beta 2，画面中仍是旧名称，操作方法相同。
+
+**从 GitHub Beta 1 或 Beta 2 升级**　直接覆盖安装即可，已选的音乐、图片和自定义名称会保留。旧快捷方式如果还显示原名，长按主应用进入「换歌与停止」，填写新名称，再点「添加到桌面 · 快捷方式」。已生成的独立应用不会跟着改名。
 
 > **从 GitHub v1.4.1 升级**　本版保留原测试包的签名，与 GitHub v1.4.1 的签名不同，无法直接覆盖安装。卸载旧版会清除应用设置和已保存的片段，请先保留原始音乐和图片、记下设置，再卸载重装。首次安装可直接解压安装。
 
@@ -66,4 +68,4 @@ MIT 许可适用于项目自有代码和原创图标。内置音乐不在 MIT �
 
 正式签名应仅由维护者保管。首次配置时使用专用发布密钥并离线备份，勿使用测试密钥。仓库 Actions 的 secrets 需设置 RELEASE_STORE_B64（密钥库文件的 Base64）、RELEASE_PASSWORD（库和条目使用相同密码）、RELEASE_ALIAS。Actions 的变量 RELEASE_CERT_SHA256 是证书 SHA-256 的 64 位小写十六进制值，无冒号。不要把私钥、密码或密钥库提交到仓库。
 
-普通构建仅生成测试包。在主分支手动触发工作流将尝试正式签名，缺少配置或证书不符即停止。此工作流会将含连字符的版本标记为预发布。本次 v1.5.0-beta2 沿用 Beta 1 的测试签名，作为仓库当前推荐下载。此前 GitHub 临时签名的安装包不能用新签名覆盖。测试包和正式包也不可混用。
+普通构建仅生成测试包。在主分支手动触发工作流将尝试正式签名，缺少配置或证书不符即停止。此工作流会将含连字符的版本标记为预发布。本次 v1.5.0-beta3 沿用 Beta 1 和 Beta 2 的测试签名，作为仓库当前推荐下载。此前 GitHub 临时签名的安装包不能用新签名覆盖。测试包和正式包也不可混用。
