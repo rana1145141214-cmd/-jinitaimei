@@ -1,0 +1,58 @@
+name: Add the library opening to Beta 2
+on:
+  push:
+    branches: [promo-library-b2]
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      FILE: Jini-Library-1080p.mp4
+      TAG: v1.5.0-beta2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble and check the new MP4
+        run: |
+          set -euo pipefail
+          cat video/?? > "$FILE"
+          echo "046062be765ffd56ac1c37db98897680f787a4e91877c11345c7fe5d53a51d22  $FILE" | sha256sum -c -
+      - name: Upload one new video without replacing any existing assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json tagName,assets,targetCommitish > current.json
+          jq -e '.targetCommitish == "f1bd741b5a8aae7f4e49eb122efaf3e3e186a40d" and .tagName == "v1.5.0-beta2" and (.assets | any(.name == "Jini-1.5.0-beta2.zip"))' current.json >/dev/null
+          if ! jq -e --arg file "$FILE" '.assets | any(.name == $file)' current.json >/dev/null; then
+            gh release upload "$TAG" "$FILE" --repo "$GITHUB_REPOSITORY"
+          fi
+      - name: Check public download and keep the original promo available
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 5 --retry-all-errors --max-time 60 "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$FILE" -o fetched
+          cmp "$FILE" fetched
+      - name: Add the new link to the release description
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json body --jq '.body' > before.md
+          python3 - <<'PY'
+          from pathlib import Path
+          current = Path("before.md").read_text()
+          new = "**[图书馆篇 · 15 秒竖屏 MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-Library-1080p.mp4)**"
+          if 'Jini-Library-1080p.mp4' not in current:
+              prefix = '**[竖屏宣传视频 MP4 · 15 秒 · 1080p]'
+              assert prefix in current and 'Jini-1.5.0-beta2.zip' in current
+              current = current.replace(prefix, new + ' · **[原版演示 MP4]', 1)
+              current = current.replace('ZIP 与 MP4 的校验值见 SHA256SUMS.txt。', '安装包 ZIP 与原版视频的校验值见 SHA256SUMS.txt。')
+              current += '\n图书馆篇 MP4 的 SHA-256 为 `046062be765ffd56ac1c37db98897680f787a4e91877c11345c7fe5d53a51d22`。\n'
+          Path('after.md').write_text(current)
+          PY
+          if ! cmp -s before.md after.md; then
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file after.md
+          fi
