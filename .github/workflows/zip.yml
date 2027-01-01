@@ -1,0 +1,21 @@
+name: ZIP download
+on:
+  push:
+    branches: [zip-v1.4.0]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify and archive existing release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh release download v1.4.0 -p JiNiTaiMei.apk -R "$GITHUB_REPOSITORY"
+          echo 'e60caa41984a8d35814a96918ad711617e23459a3e58ad7fc584dc5f43812ac4  JiNiTaiMei.apk' | sha256sum -c -
+          zip -X JiNiTaiMei-1.4.0.zip JiNiTaiMei.apk
+          gh release upload v1.4.0 JiNiTaiMei-1.4.0.zip -R "$GITHUB_REPOSITORY"
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.4.0/JiNiTaiMei-1.4.0.zip" -o public.zip
+          unzip -p public.zip JiNiTaiMei.apk | cmp - JiNiTaiMei.apk
