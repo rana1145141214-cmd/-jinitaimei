@@ -1,0 +1,23 @@
+name: Publish 1080p video
+on:
+  push:
+    branches: [video-v1.4.0]
+permissions:
+  contents: write
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          cat video/?? > Jini-1.4-1080p.mp4
+          echo '517aff98beadc298855cfce10eb23b861bf9002692e0f51eed261ed3cda1901e  Jini-1.4-1080p.mp4' | sha256sum -c -
+          gh release upload v1.4.0 Jini-1.4-1080p.mp4 --repo "$GITHUB_REPOSITORY"
+          curl -fLsS --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.4.0/Jini-1.4-1080p.mp4" -o public.mp4
+          cmp public.mp4 Jini-1.4-1080p.mp4
