@@ -2,11 +2,17 @@
 
 一个 Android 桌面音效按钮。内置 18 秒原曲片段，点图标就能播放，连点可叠加。支持 Android 10 及以上，使用 Java 和 Android 系统 API，无广告，无联网权限。
 
-## 下载与安装
+## 下载应用和宣传视频
 
-**[⬇ 直接下载 Android 安装包（APK）](https://github.com/rana1145141214-cmd/-jinitaimei/releases/latest/download/JiNiTaiMei.apk)** · [版本说明与校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/latest)
+| 文件 | 下载后怎么用 |
+| --- | --- |
+| **[安卓安装包 ZIP · v1.4.0](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.0/JiNiTaiMei-1.4.0.zip)** | 推荐手机用户下载。解压后点 `JiNiTaiMei.apk` 安装。 |
+| [直接下载 APK · 最新版](https://github.com/rana1145141214-cmd/-jinitaimei/releases/latest/download/JiNiTaiMei.apk) | Android 10 及以上，下载完成后直接打开。 |
+| **[宣传视频 MP4 · 1080p · 39 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.0/Jini-1.4-1080p.mp4)** | 约 18.5 MB，演示两种自定义方式，可单独下载。 |
 
-支持 Android 10 及以上。用手机浏览器下载后，打开 `JiNiTaiMei.apk` 安装即可。若没有自动下载，请在版本页面展开 **Assets**，选择以 `.apk` 结尾的文件。
+如果 APK 下载进度已满却一直显示“正在下载”，先去文件管理器的“下载”目录查看。若没有完整的 APK，可复制本页链接到系统浏览器，选择上方 ZIP 下载。v1.4.0 的 ZIP 里是同一份已签名的 APK。[版本记录与校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.4.0)
+
+## 使用方法
 
 **一个安装包，两种自定义方式。** 安装后点篮球图标直接播放。想换图标和名称，长按原图标 →「换歌与停止」，填写名称并从相册选图。图片会自动居中裁成正方形。
 
