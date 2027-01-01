@@ -1,0 +1,52 @@
+name: Publish verified v1.5.0 Beta 1
+on:
+  push:
+    branches: [publish-v1.5.0-beta1]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check original ZIP, APK and video
+        run: |
+          set -euo pipefail
+          cat video/?? > Jini-1.5.0-beta1-1080p.mp4
+          echo 'e039c8241bb1dc577a447a64fd4722ab91e1568edbfd4eb41ff19d191cc7e360  Jini-1.5.0-beta1-1080p.mp4' > SHA256SUMS.txt
+          echo 'a6912a3d2dead9d89a02d22cfcf1e309b2793c7fe15e56b61bfec7cb17832364  Jini-1.5.0-beta1.zip' >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          test "$(unzip -Z1 Jini-1.5.0-beta1.zip)" = Jini-1.5.0-beta1.apk
+          unzip -p Jini-1.5.0-beta1.zip '*.apk' > test.apk
+          echo '16e4719388931f6072e538c0d8d93014f69b3a2dbb31a5e023fed5cc9699ba55  test.apk' | sha256sum -c -
+      - name: Create release from verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          ## 鸡你太美 v1.5.0 Beta 1
+
+          **[下载安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta1/Jini-1.5.0-beta1.zip)** · **[下载宣传视频 MP4（1080p，44 秒）](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta1/Jini-1.5.0-beta1-1080p.mp4)**
+
+          Android 10 及以上。只需下载上方的安装包 ZIP，解压后打开其中的 APK。视频单独下载，无需下载源码压缩包。
+
+          - 长按主图标进入「换歌与停止」，选择音乐或裁切当前音乐，支持 0.1 秒微调，最长 18 秒。
+          - 可以先试听，再保存。主应用和桌面快捷方式共用片段。
+          - 名称和图标可以自定义。快捷方式最方便，部分桌面会显示来源角标。也可单独选取片段，生成并安装独立应用。
+
+          **升级提醒**　本版保留 Beta 1 原测试签名，和 GitHub v1.4.1 的签名不同，不能直接覆盖安装。卸载会清除应用设置和片段。请先保留原始音乐和图片并记下设置，再卸载旧版。
+
+          解压后的 APK SHA-256 为 `16e4719388931f6072e538c0d8d93014f69b3a2dbb31a5e023fed5cc9699ba55`。ZIP 和视频的校验值见 SHA256SUMS.txt。
+          NOTES
+          gh release create v1.5.0-beta1 Jini-1.5.0-beta1.zip Jini-1.5.0-beta1-1080p.mp4 SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target '07fe7628f394b565b0989fba1535680f12b378d8' --title '鸡你太美 v1.5.0 Beta 1 · 音乐裁切与试听' --notes-file notes.md --latest
+      - name: Verify the two public downloads
+        run: |
+          set -euo pipefail
+          for f in Jini-1.5.0-beta1.zip Jini-1.5.0-beta1-1080p.mp4; do
+            curl -fsSL --retry 5 --retry-all-errors --max-time 60 "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.5.0-beta1/$f" -o downloaded
+            cmp "$f" downloaded
+          done
