@@ -7,10 +7,10 @@
 | 文件 | 使用方法 |
 | --- | --- |
 | **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-1.5.0-beta3.zip)** | 下载后先解压，再点 `MysteryPlayer-1.5.0-beta3.apk` 安装。压缩包里只有这一个文件。 |
-| **[图书馆篇 · MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Library-1080p.mp4)** · [视频和封面 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Library.zip) | 耳机里没声音，图书馆里的同学却都回了头。 |
-| **[连点演示 · MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Tap-1080p.mp4)** · [视频和封面 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Tap.zip) | 连点八下，八段声音一起响。看看怎么换歌、裁切、改名和换图标。 |
 
-两支视频都是 15 秒、1080 × 1920 竖屏，可分别下载。视频 ZIP 各含一支 MP4 和一张 PNG 封面。
+宣传视频：
+
+https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Library-1080p.mp4
 
 [查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta3)
 
