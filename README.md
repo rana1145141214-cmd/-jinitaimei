@@ -6,7 +6,7 @@
 
 | 文件 | 使用方法 |
 | --- | --- |
-| **[安卓安装包 APK](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-1.5.0-beta3.apk)** | 下载后直接点 `MysteryPlayer-1.5.0-beta3.apk` 安装，不用解压。 |
+| **[安卓安装包 APK](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-1.5.0-beta3.apk)** | 下载后直接点 `MysteryPlayer-1.5.0-beta3.apk` 安装。 |
 
 宣传视频：https://v.douyin.com/SjwWx-4GiJc/
 
