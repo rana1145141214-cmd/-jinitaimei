@@ -18,37 +18,53 @@ jobs:
         with:
           packages: 'platforms;android-35 build-tools;35.0.0'
       - run: bash build-sdk.sh
+      - name: Test audio trimming and standalone APK packaging
+        run: |
+          set -euo pipefail
+          javac -encoding UTF-8 -cp app/libs/apksig.jar -d out tests/*.java app/src/main/java/app/jini/sound/{Pcm,Pack}.java
+          java -cp out app.jini.sound.PcmTest
+          java -cp out:app/libs/apksig.jar app.jini.sound.Test 快乐按钮
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify out/test.apk
+          unzip -p out/test.apk res/raw/clip.m4a | cmp - out/test.wav
       - uses: actions/upload-artifact@v4
         with:
           name: JiNiTaiMei-debug
           path: out/JiNiTaiMei-debug.apk
           if-no-files-found: error
   publish:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v1.4.1 ')
     needs: apk
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: JiNiTaiMei-debug
-      - name: Publish and verify public APK
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0'
+      - name: Build with pinned certificate
+        env:
+          RELEASE_STORE_B64: ${{ secrets.RELEASE_STORE_B64 }}
+          RELEASE_PASSWORD: ${{ secrets.RELEASE_PASSWORD }}
+          RELEASE_ALIAS: ${{ secrets.RELEASE_ALIAS }}
+          RELEASE_CERT_SHA256: ${{ vars.RELEASE_CERT_SHA256 }}
+        run: bash build-sdk.sh --release
+      - name: Publish ZIP only
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          mv JiNiTaiMei-debug.apk JiNiTaiMei.apk
-          unzip -p JiNiTaiMei.apk res/raw/clip.m4a > clip.m4a
-          echo 'e7e9fadb6bac2f853d49f364e9f8f04ef1663b62a503d7d346ba19a4bf455b37  clip.m4a' | sha256sum -c -
-          zip -X JiNiTaiMei-1.4.1.zip JiNiTaiMei.apk
-          sha256sum JiNiTaiMei.apk | tee SHA256SUMS.txt
-          echo 'Android 10 及以上公开测试版。默认使用运球照片图标。推荐下载 JiNiTaiMei-1.4.1.zip，解压后打开 JiNiTaiMei.apk 安装，内置 18 秒原曲，长按图标进入「换歌与停止」，可直接添加快捷方式，也可生成独立 APK 去掉快捷方式角标。使用临时签名，可能无法覆盖安装其他测试版。' > notes.md
-          echo >> notes.md
-          echo "SHA-256: $(cut -d' ' -f1 SHA256SUMS.txt)" >> notes.md
-          gh release create v1.4.1 JiNiTaiMei.apk JiNiTaiMei-1.4.1.zip SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title '鸡你太美 1.4.1 · Android 公开测试版' --notes-file notes.md --latest
-          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.4.1/JiNiTaiMei.apk" -o public.apk
-          cmp JiNiTaiMei.apk public.apk
-          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.4.1/JiNiTaiMei-1.4.1.zip" -o public.zip
-          unzip -p public.zip JiNiTaiMei.apk | cmp - JiNiTaiMei.apk
-
+          cd out
+          version=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging JiNiTaiMei.apk | sed -n "s/^package: .*versionName='\([^']*\)'.*/\1/p")
+          test -n "$version"
+          zip -X "JiNiTaiMei-$version.zip" JiNiTaiMei.apk
+          sha256sum "JiNiTaiMei-$version.zip" > SHA256SUMS.txt
+          flags=()
+          if [[ "$version" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "v$version" "JiNiTaiMei-$version.zip" SHA256SUMS.txt --target "$GITHUB_SHA" --generate-notes "${flags[@]}"

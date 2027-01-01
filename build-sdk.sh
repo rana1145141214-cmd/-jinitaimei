@@ -15,13 +15,17 @@ sed 's/<manifest /<manifest package="app.jini.sound" /;s/${launcherIcon}/@drawab
   "$src/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
 aapt2 compile --dir "$src/res" -o "$tmp/res.zip"
 aapt2 link -I "$platform" -o "$tmp/base.apk" --min-sdk-version 29 --target-sdk-version 35 \
-  -0 m4a --version-code 6 --version-name 1.4.1  -A "$src/assets" --manifest "$tmp/AndroidManifest.xml" --java "$tmp/gen" "$tmp/res.zip"
+  -0 m4a --version-code 7 --version-name 1.5.0-beta1  -A "$src/assets" --manifest "$tmp/AndroidManifest.xml" --java "$tmp/gen" "$tmp/res.zip"
 find "$src/java" "$tmp/gen" -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 --release 8 \
   -classpath "$platform:app/libs/apksig.jar" -d "$tmp/classes"
 jar cf "$tmp/code.jar" -C "$tmp/classes" .
 d8 --min-api 29 --lib "$platform" --output "$tmp" "$tmp/code.jar" app/libs/apksig.jar
 (cd "$tmp" && zip -q base.apk classes.dex)
 zipalign -f 4 "$tmp/base.apk" "$tmp/aligned.apk"
+if [[ "${1:-}" == "--release" ]]; then
+  bash signing.sh "$tmp/aligned.apk" out/JiNiTaiMei.apk
+  exit 0
+fi
 # Only for local debugging. Never use this key for distribution.
 if [[ ! -f out/debug.jks ]]; then
   keytool -genkeypair -keyalg RSA -keystore out/debug.jks -storepass android \

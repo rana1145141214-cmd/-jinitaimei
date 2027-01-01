@@ -40,6 +40,8 @@ public final class PlayerService extends Service {
     }
 
     @Override public int onStartCommand(Intent command, int flags, int startId) {
+        if(command!=null && command.hasExtra("slice"))
+            command.setData(Uri.parse(command.getStringExtra("slice")));
         if (command == null || "stop".equals(command.getAction()) || command.getData() == null) {
             stopAll();
             return START_NOT_STICKY;

@@ -27,6 +27,7 @@ public final class MainActivity extends Activity {
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         prefs = getSharedPreferences("sound", MODE_PRIVATE);
+        selectedTrack=prefs.getString("exportClip",null);
         if(state!=null){
             selectedTrack=state.getString("track");pendingTrack=state.getString("pending");pendingName=state.getString("name");
         }
@@ -53,11 +54,44 @@ public final class MainActivity extends Activity {
         return id == 0 ? null : Uri.parse("android.resource://" + getPackageName() + "/" + id);
     }
 
+    private Trim editor;
+    @Override protected void onDestroy(){
+        if(editor!=null)editor.dialog.dismiss();
+        super.onDestroy();
+    }
+    @Override protected void onStop(){
+        if(editor!=null)editor.stop();
+        super.onStop();
+    }
+    private void trim(Uri input,boolean exportOnly){
+        rememberName();
+        stopService(new Intent(this, PlayerService.class));
+        editor=new Trim(this,input,clip->{
+            if(exportOnly){
+                discardExport();
+                selectedTrack=clip.toString();prefs.edit().putString("exportClip",selectedTrack).apply();
+                showMusic();
+                toast("打包时只写入所选片段");
+            }else{
+                save(clip.toString());
+                settings();
+                toast("已保存，点桌面图标即可播放");
+            }
+        });
+    }
+    private void discardExport(){
+        if(selectedTrack!=null && selectedTrack.startsWith("file:"))
+            new File(Uri.parse(selectedTrack).getPath()).delete();
+        selectedTrack=null;prefs.edit().remove("exportClip").apply();
+    }
     private void play() {
         Uri uri = source();
         if (uri == null) { settings(); return; }
         try {
-            startForegroundService(new Intent(this, PlayerService.class).setData(uri));
+            Intent launch=new Intent(this,PlayerService.class);
+            if ("file".equals(uri.getScheme())) launch.putExtra("slice",uri.toString());
+            else launch.setData(uri);
+            startForegroundService(launch);
             finish();
         } catch (RuntimeException e) {
             toast("无法启动播放，请重试");
@@ -85,21 +119,22 @@ public final class MainActivity extends Activity {
         TextView note = new TextView(this);
         note.setTextSize(16);
         note.setLineSpacing(0, 1.3f);
-        note.setText("默认播放内置原曲，也可以选择自己的音乐。点图标播放前 18 秒，再点可叠加。长按图标，选择「换歌与停止」回到这里。");
+        note.setText("可裁切 0.1 至 18 秒的片段，试听满意后保存。点图标播放，再点可叠加。长按图标，选择「换歌与停止」回到这里。");
         note.setPadding(0, 0, 0, pad);
         panel.addView(note);
         button("停止全部播放", () -> stopService(new Intent(this, PlayerService.class)));
-        customize();
-        button("选择音乐并播放", () -> {
+
+        button("选择音乐并裁切", () -> {
             Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT).setType("audio/*")
                     .addCategory(Intent.CATEGORY_OPENABLE)
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
             try { startActivityForResult(pick, PICK); }
             catch (ActivityNotFoundException e) { toast("找不到系统文件选择器"); }
         });
+        if(source()!=null)button("裁切当前音乐",()->trim(source(),false));
         if (bundled() != 0) button("使用内置片段", () -> { save(null); play(); });
         if (source() != null) button("播放当前音乐", this::play);
-        button("停止全部播放", () -> stopService(new Intent(this, PlayerService.class)));
+        customize();
 
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED) {
@@ -160,9 +195,9 @@ public final class MainActivity extends Activity {
         musicButton.setOnClickListener(v -> {rememberName();pickFile("audio/*",MUSIC);});
         panel.addView(musicButton);
         showMusic();
-        button("改用内置音乐", () -> {selectedTrack=null;showMusic();});
+        button("改用内置音乐", () -> {discardExport();showMusic();});
         TextView info=new TextView(this);
-        info.setText("每次生成一个新应用。图片居中裁成正方形，音频整份写入安装包（最多 20 MB），点击播放前 18 秒。请勿分享含私人录音的安装包。");
+        info.setText("每次生成一个新应用。图片居中裁成正方形，选择音频后只打包裁切出的片段，最长 18 秒。请勿分享含私人录音的安装包。");
         info.setTextSize(15);
         panel.addView(info);
         button("生成并保存 APK", () -> {
@@ -186,7 +221,7 @@ public final class MainActivity extends Activity {
         catch (ActivityNotFoundException e) {toast("找不到系统文件选择器");}
     }
     private void showMusic(){
-        musicButton.setText(selectedTrack==null?"APK 音频 · 选择文件（默认内置）":"更换音频 · 已选本地文件");
+        musicButton.setText(selectedTrack==null?"APK 音频 · 选择并裁切（默认内置）":"已裁切 · 重新选择 APK 音频");
     }
     private String rememberName(){
         String name=shortcutName.getText().toString().trim();
@@ -309,7 +344,9 @@ public final class MainActivity extends Activity {
     private void save(String uri) {
         String old = prefs.getString("uri", null);
         prefs.edit().putString("uri", uri).apply();
-        if (old != null && !old.equals(uri)) {
+        if(old!=null && old.startsWith("file:") && !old.equals(uri)){
+            new File(Uri.parse(old).getPath()).delete();
+        }else if (old != null && !old.equals(uri)) {
             try { getContentResolver().releasePersistableUriPermission(Uri.parse(old),
                     Intent.FLAG_GRANT_READ_URI_PERMISSION); }
             catch (SecurityException ignored) { /* Access was already revoked. */ }
@@ -320,18 +357,8 @@ public final class MainActivity extends Activity {
         super.onActivityResult(request, result, data);
         if (result!=RESULT_OK || data==null || data.getData()==null || !"content".equals(data.getData().getScheme()))return;
         if (request==EXPORT){exportPlayer(data.getData());return;}
-        if (request==MUSIC){selectedTrack=data.getData().toString();showMusic();return;}
+        if (request==MUSIC){trim(data.getData(),true);return;}
         if (request == PICK_ICON && result == RESULT_OK && data != null && data.getData() != null) { importIcon(data.getData()); return; }
-        if (request != PICK || result != RESULT_OK || data == null || data.getData() == null) return;
-        Uri uri = data.getData();
-        if (!"content".equals(uri.getScheme())) { toast("请从系统文件选择器选择音频"); return; }
-        try {
-            getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            save(uri.toString());
-            play();
-        } catch (SecurityException e) {
-            toast("无法保留读取权限，请换一个本地文件");
-        }
+        if(request==PICK)trim(data.getData(),false);
     }
 }
-
