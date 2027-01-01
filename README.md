@@ -7,7 +7,7 @@
 | 文件 | 下载后怎么用 |
 | --- | --- |
 | **[安卓安装包 ZIP · v1.4.1](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.1/JiNiTaiMei-1.4.1.zip)** | 下载后先解压，再点 `JiNiTaiMei.apk` 安装。 |
-| **[宣传视频 MP4 · 1080p · 39 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.0/Jini-1.4-1080p.mp4)** | 约 18.5 MB，演示两种自定义方式，可单独下载。 |
+| **[宣传视频 MP4 · v1.4.1 · 1080p · 39 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.4.1/Jini-v1.4.1-1080p.mp4)** | 约 13.6 MB，演示两种自定义方式，可单独下载。 |
 
 [版本记录与校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.4.1)
 
