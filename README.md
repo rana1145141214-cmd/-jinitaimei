@@ -7,9 +7,9 @@
 | 文件 | 使用方法 |
 | --- | --- |
 | **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2.zip)** | 下载后先解压，再点 `Jini-1.5.0-beta2.apk` 安装。压缩包里只有这一个文件。 |
-| **[宣传视频 MP4 · 1080p 竖屏 · 15 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2-1080p.mp4)** | 单独下载，演示连点叠加、音乐裁切和自定义图标与名称。 |
+| **[宣传视频 · 图书馆篇 · 1080p 竖屏 · 15 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-Library-1080p.mp4)** | 图书馆里连点八下，会发生什么？演示音乐裁切、改名和换图标。 |
 
-[查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta2)
+[原版连点演示 MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2-1080p.mp4) · [查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta2)
 
 本次把默认图标换回篮球，播放、裁切和自定义功能保持不变。使用 GitHub 版 Beta 1 的用户可以直接覆盖安装，已选的自定义图片会保留。若旧快捷方式仍显示原图标，可以在设置页再次点「添加到桌面 · 快捷方式」。已单独生成并安装的应用不会随主应用更新。
 
