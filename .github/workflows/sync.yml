@@ -1,0 +1,61 @@
+name: Publish basketball icon edition
+on:
+  push:
+    branches: [publish-v1.5.0-beta2]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify installer, signature, icon and promo
+        run: |
+          set -euo pipefail
+          cat video/?? > Jini-1.5.0-beta2-1080p.mp4
+          echo 'c69dbfd368b9a25f8af9a58a52ec2b8a7ab4b3ef495a6307c8284a1138796135  Jini-1.5.0-beta2-1080p.mp4' > SHA256SUMS.txt
+          echo '2dcb30f273388f1ff2c3a0112c12f5411f24739056b12f7a94e8ad221319cad4  Jini-1.5.0-beta2.zip' >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          test "$(unzip -Z1 Jini-1.5.0-beta2.zip)" = Jini-1.5.0-beta2.apk
+          unzip -p Jini-1.5.0-beta2.zip '*.apk' > test.apk
+          echo 'cd908e3744aee6746973b3b40f0a4c75cce9108ad7ab8a2b12081cae0049b9cb  test.apk' | sha256sum -c -
+          unzip -p test.apk res/raw/clip.m4a | cmp - app/src/main/res/raw/clip.m4a
+          unzip -Z1 test.apk | grep -Fx 'res/drawable/ball.xml'
+          if unzip -Z1 test.apk | grep 'portrait.png'; then exit 1; fi
+          if [ -x "$ANDROID_HOME/build-tools/35.0.0/apksigner" ]; then
+            "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs test.apk > cert.txt
+            grep -F '17398b729fd72b91162b68a5afea2869e1a31aa6c0d4e19e9e632b9748446451' cert.txt
+          fi
+      - name: Publish Beta 2 and link the 15-second vertical demo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > notes.md <<'NOTES'
+          ## 鸡你太美 v1.5.0 Beta 2 🏀
+
+          **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2.zip)** · **[竖屏宣传视频 MP4 · 15 秒 · 1080p](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2-1080p.mp4)**
+
+          Android 10 及以上。下载上方的安装包 ZIP，解压后打开唯一的 APK 即可。视频可单独下载。
+
+          - 默认图标换回篮球，设置页、长按菜单、快捷方式和新生成的独立应用也使用篮球作为默认图标。自己选过的图标会保留。
+          - 继续支持最多 8 层叠加、0.1 秒微调、最长 18 秒裁切和试听。默认音频未变。
+          - 宣传片改为 9:16 竖屏，开场直接演示连点，片尾附下载地址。
+
+          **升级**　与 GitHub v1.5.0 Beta 1 使用同一测试签名，可直接覆盖安装。旧快捷方式若仍显示原图标，可以再次点「添加到桌面 · 快捷方式」刷新。此前安装的独立应用不会自动更换图标。
+
+          GitHub v1.4.1 的签名不同，卸载旧版会清除配置及片段，请先保留原始素材、记下设置。
+
+          解压后的 APK SHA-256 为 `cd908e3744aee6746973b3b40f0a4c75cce9108ad7ab8a2b12081cae0049b9cb`。ZIP 与 MP4 的校验值见 SHA256SUMS.txt。
+          NOTES
+          gh release create v1.5.0-beta2 Jini-1.5.0-beta2.zip Jini-1.5.0-beta2-1080p.mp4 SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target 'f1bd741b5a8aae7f4e49eb122efaf3e3e186a40d' --title '鸡你太美 v1.5.0 Beta 2 · 篮球图标与竖屏演示' --notes-file notes.md --latest
+      - name: Verify both public links
+        run: |
+          set -euo pipefail
+          for f in Jini-1.5.0-beta2.zip Jini-1.5.0-beta2-1080p.mp4; do
+            curl -fsSL --retry 5 --retry-all-errors --max-time 60 "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.5.0-beta2/$f" -o downloaded
+            cmp "$f" downloaded
+          done
