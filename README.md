@@ -7,11 +7,14 @@
 | 文件 | 使用方法 |
 | --- | --- |
 | **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-1.5.0-beta3.zip)** | 下载后先解压，再点 `MysteryPlayer-1.5.0-beta3.apk` 安装。压缩包里只有这一个文件。 |
-| **[宣传视频 · 图书馆篇 · 1080p 竖屏 · 15 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-Library-1080p.mp4)** | 图书馆里连点八下，会发生什么？演示音乐裁切、改名和换图标。 |
+| **[图书馆篇 · MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Library-1080p.mp4)** · [视频和封面 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Library.zip) | 耳机里没声音，图书馆里的同学却都回了头。 |
+| **[连点演示 · MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Tap-1080p.mp4)** · [视频和封面 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-Tap.zip) | 连点八下，八段声音一起响。看看怎么换歌、裁切、改名和换图标。 |
 
-[原版连点演示 MP4](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2-1080p.mp4) · [查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta3)
+两支视频都是 15 秒、1080 × 1920 竖屏，可分别下载。视频 ZIP 各含一支 MP4 和一张 PNG 封面。
 
-从 Beta 3 开始，手机桌面、设置页和播放通知都显示「神秘播放器」。篮球图标和内置的 18 秒音乐保持不变。上面的两段视频录于 Beta 2，画面中仍是旧名称，操作方法相同。
+[查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta3)
+
+从 Beta 3 开始，手机桌面、设置页和播放通知都显示「神秘播放器」。篮球图标和内置的 18 秒音乐保持不变。
 
 **从 GitHub Beta 1 或 Beta 2 升级**　直接覆盖安装即可，已选的音乐、图片和自定义名称会保留。旧快捷方式如果还显示原名，长按主应用进入「换歌与停止」，填写新名称，再点「添加到桌面 · 快捷方式」。已生成的独立应用不会跟着改名。
 
