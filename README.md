@@ -6,7 +6,7 @@
 
 | 文件 | 使用方法 |
 | --- | --- |
-| **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-1.5.0-beta3.zip)** | 下载后先解压，再点 `MysteryPlayer-1.5.0-beta3.apk` 安装。压缩包里只有一个apk。 |
+| **[安卓安装包 APK](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta3/MysteryPlayer-1.5.0-beta3.apk)** | 下载后直接点 `MysteryPlayer-1.5.0-beta3.apk` 安装，不用解压。 |
 
 宣传视频：https://v.douyin.com/SjwWx-4GiJc/
 
@@ -16,7 +16,7 @@
 
 **从 GitHub Beta 1 或 Beta 2 升级**　直接覆盖安装即可，已选的音乐、图片和自定义名称会保留。旧快捷方式如果还显示原名，长按主应用进入「换歌与停止」，填写新名称，再点「添加到桌面 · 快捷方式」。已生成的独立应用不会跟着改名。
 
-> **从 GitHub v1.4.1 升级**　本版保留原测试包的签名，与 GitHub v1.4.1 的签名不同，无法直接覆盖安装。卸载旧版会清除应用设置和已保存的片段，请先保留原始音乐和图片、记下设置，再卸载重装。首次安装可直接解压安装。
+> **从 GitHub v1.4.1 升级**　本版保留原测试包的签名，与 GitHub v1.4.1 的签名不同，无法直接覆盖安装。卸载旧版会清除应用设置和已保存的片段，请先保留原始音乐和图片、记下设置，再卸载重装。首次安装可直接下载 APK 安装。
 
 ## 截取喜欢的那几秒
 
