@@ -9,9 +9,9 @@ android {
         applicationId 'app.jini.sound'
         minSdk 29
         targetSdk 35
-        versionCode 7
-        versionName "1.5.0-beta1"
-        manifestPlaceholders = [launcherIcon: file("local-res/drawable/photo.png").exists() ? "@drawable/photo" : "@drawable/portrait"]
+        versionCode 8
+        versionName "1.5.0-beta2"
+        manifestPlaceholders = [launcherIcon: file("local-res/drawable/photo.png").exists() ? "@drawable/photo" : "@drawable/ball"]
     }
     sourceSets.main.res.srcDir 'local-res'
 }

@@ -108,7 +108,7 @@ public final class MainActivity extends Activity {
         page.addView(panel);
         setContentView(page);
         ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.portrait);
+        logo.setImageResource(R.drawable.ball);
         panel.addView(logo, 3 * pad, 3 * pad);
         TextView title = new TextView(this);
         title.setText(R.string.title);
@@ -159,7 +159,7 @@ public final class MainActivity extends Activity {
         ImageView preview = new ImageView(this);
         int side = Math.round(84 * getResources().getDisplayMetrics().density);
         Bitmap icon = BitmapFactory.decodeFile(iconFile().getPath());
-        if (icon == null) preview.setImageResource(R.drawable.portrait);
+        if (icon == null) preview.setImageResource(R.drawable.ball);
         else preview.setImageBitmap(icon);
         panel.addView(preview, side, side);
         shortcutName = new EditText(this);
@@ -237,7 +237,7 @@ public final class MainActivity extends Activity {
             return;
         }
         Bitmap bitmap = BitmapFactory.decodeFile(iconFile().getPath());
-        Icon icon = bitmap == null ? Icon.createWithResource(this, R.drawable.portrait) : Icon.createWithBitmap(bitmap);
+        Icon icon = bitmap == null ? Icon.createWithResource(this, R.drawable.ball) : Icon.createWithBitmap(bitmap);
         Intent intent = new Intent(this, MainActivity.class).setAction(PLAY_SHORTCUT);
         ShortcutInfo shortcut = new ShortcutInfo.Builder(this, "custom_sound")
             .setShortLabel(name).setLongLabel(name).setIcon(icon).setIntent(intent).build();
@@ -271,7 +271,7 @@ public final class MainActivity extends Activity {
                 Bitmap icon=BitmapFactory.decodeFile(iconFile().getPath());
                 if(icon==null){
                     icon=Bitmap.createBitmap(384,384,Bitmap.Config.ARGB_8888);
-                    android.graphics.drawable.Drawable d=getDrawable(R.drawable.portrait);
+                    android.graphics.drawable.Drawable d=getDrawable(R.drawable.ball);
                     d.setBounds(0,0,384,384);d.draw(new android.graphics.Canvas(icon));
                 }
                 java.io.ByteArrayOutputStream png=new java.io.ByteArrayOutputStream();

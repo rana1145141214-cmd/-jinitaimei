@@ -2,14 +2,16 @@
 
 一个 Android 桌面音效按钮。内置 18 秒原曲片段，点图标就能播放，连点可叠加。支持 Android 10 及以上，使用 Java 和 Android 系统 API，无广告，无联网权限。
 
-## 下载 v1.5.0 Beta 1
+## 下载 v1.5.0 Beta 2
 
 | 文件 | 使用方法 |
 | --- | --- |
-| **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta1/Jini-1.5.0-beta1.zip)** | 下载后先解压，再点 `Jini-1.5.0-beta1.apk` 安装。压缩包里只有这一个文件。 |
-| **[宣传视频 MP4 · 1080p · 44 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta1/Jini-1.5.0-beta1-1080p.mp4)** | 单独下载，演示音乐裁切、试听和自定义名称与图标。 |
+| **[安卓安装包 ZIP](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2.zip)** | 下载后先解压，再点 `Jini-1.5.0-beta2.apk` 安装。压缩包里只有这一个文件。 |
+| **[宣传视频 MP4 · 1080p 竖屏 · 15 秒](https://github.com/rana1145141214-cmd/-jinitaimei/releases/download/v1.5.0-beta2/Jini-1.5.0-beta2-1080p.mp4)** | 单独下载，演示连点叠加、音乐裁切和自定义图标与名称。 |
 
-[查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta1)
+[查看版本说明和 SHA-256 校验值](https://github.com/rana1145141214-cmd/-jinitaimei/releases/tag/v1.5.0-beta2)
+
+本次把默认图标换回篮球，播放、裁切和自定义功能保持不变。使用 GitHub 版 Beta 1 的用户可以直接覆盖安装，已选的自定义图片会保留。若旧快捷方式仍显示原图标，可以在设置页再次点「添加到桌面 · 快捷方式」。已单独生成并安装的应用不会随主应用更新。
 
 > **从 GitHub v1.4.1 升级**　本版保留原测试包的签名，与 GitHub v1.4.1 的签名不同，无法直接覆盖安装。卸载旧版会清除应用设置和已保存的片段，请先保留原始音乐和图片、记下设置，再卸载重装。首次安装可直接解压安装。
 
@@ -23,7 +25,7 @@
 
 ## 使用方法
 
-**一个安装包，两种自定义方式。** 安装后点运球照片图标直接播放。想换图标和名称，长按原图标 →「换歌与停止」，填写名称并从相册选图。图片会自动居中裁成正方形。
+**一个安装包，两种自定义方式。** 安装后点篮球图标直接播放。想换图标和名称，长按原图标 →「换歌与停止」，填写名称并从相册选图。图片会自动居中裁成正方形。
 
 ## 为什么保留两种方式？
 
@@ -58,10 +60,10 @@ bash build-sdk.sh
 
 输出为 out/JiNiTaiMei-debug.apk。脚本先运行 template.sh，从 Google Maven 下载并校验 apksig 4.2.2，编译 template 里的播放器。若用 Gradle，请先运行 bash template.sh，再运行 bash gradlew assembleDebug。应用运行时无需下载构建工具。请勿提交签名密钥。
 
-MIT 许可适用于项目自有代码和原创图标。默认照片和内置音乐不在 MIT 许可范围内，权利归原权利人所有。Android apksig 和 Gradle Wrapper 沿用 Apache 2.0 许可。
+MIT 许可适用于项目自有代码和原创图标。内置音乐不在 MIT 许可范围内，权利归原权利人所有。Android apksig 和 Gradle Wrapper 沿用 Apache 2.0 许可。
 
 ## 固定发布签名
 
 正式签名应仅由维护者保管。首次配置时使用专用发布密钥并离线备份，勿使用测试密钥。仓库 Actions 的 secrets 需设置 RELEASE_STORE_B64（密钥库文件的 Base64）、RELEASE_PASSWORD（库和条目使用相同密码）、RELEASE_ALIAS。Actions 的变量 RELEASE_CERT_SHA256 是证书 SHA-256 的 64 位小写十六进制值，无冒号。不要把私钥、密码或密钥库提交到仓库。
 
-普通构建仅生成测试包。在主分支手动触发工作流将尝试正式签名，缺少配置或证书不符即停止。此工作流会将含连字符的版本标记为预发布。本次 v1.5.0-beta1 保留测试版版本号和原签名，作为仓库当前推荐下载。此前 GitHub 临时签名的安装包不能用新签名覆盖。测试包和正式包也不可混用。
+普通构建仅生成测试包。在主分支手动触发工作流将尝试正式签名，缺少配置或证书不符即停止。此工作流会将含连字符的版本标记为预发布。本次 v1.5.0-beta2 沿用 Beta 1 的测试签名，作为仓库当前推荐下载。此前 GitHub 临时签名的安装包不能用新签名覆盖。测试包和正式包也不可混用。

@@ -11,11 +11,11 @@ mkdir -p out
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/gen" "$tmp/classes"
-sed 's/<manifest /<manifest package="app.jini.sound" /;s/${launcherIcon}/@drawable\/portrait/g' \
+sed 's/<manifest /<manifest package="app.jini.sound" /;s/${launcherIcon}/@drawable\/ball/g' \
   "$src/AndroidManifest.xml" > "$tmp/AndroidManifest.xml"
 aapt2 compile --dir "$src/res" -o "$tmp/res.zip"
 aapt2 link -I "$platform" -o "$tmp/base.apk" --min-sdk-version 29 --target-sdk-version 35 \
-  -0 m4a --version-code 7 --version-name 1.5.0-beta1  -A "$src/assets" --manifest "$tmp/AndroidManifest.xml" --java "$tmp/gen" "$tmp/res.zip"
+  -0 m4a --version-code 8 --version-name 1.5.0-beta2  -A "$src/assets" --manifest "$tmp/AndroidManifest.xml" --java "$tmp/gen" "$tmp/res.zip"
 find "$src/java" "$tmp/gen" -name '*.java' -print0 | xargs -0 javac -encoding UTF-8 --release 8 \
   -classpath "$platform:app/libs/apksig.jar" -d "$tmp/classes"
 jar cf "$tmp/code.jar" -C "$tmp/classes" .

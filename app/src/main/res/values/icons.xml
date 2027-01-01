@@ -1,0 +1,4 @@
+<resources>
+    <!-- Keep the old resource name for default shortcuts pinned before Beta 2. -->
+    <item name="portrait" type="drawable">@drawable/ball</item>
+</resources>

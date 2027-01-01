@@ -22,4 +22,3 @@ app/local-res/
 
 app/libs/apksig.jar
 app/src/main/assets/player.bin
-!app/src/main/res/drawable-xxxhdpi/portrait.png
